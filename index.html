@@ -44,6 +44,58 @@
       </button>
     </form>
 
+    <div class="w-full max-w-2xl mt-16">
+      <div class="flex justify-center gap-4 mb-6">
+        <button
+          class="tab-btn bg-white/40 px-6 py-2 rounded-full shadow text-lg font-semibold hover:bg-white transition active"
+          data-tab="tab1"
+        >
+          Hello!
+        </button>
+
+        <button
+          class="tab-btn bg-white/40 px-6 py-2 rounded-full shadow text-lg font-semibold hover:bg-white transition"
+          data-tab="tab2"
+        >
+          Know more about Cyp!
+        </button>
+
+        <button
+          class="tab-btn bg-white/40 px-6 py-2 rounded-full shadow text-lg font-semibold hover:bg-white transition"
+          data-tab="tab3"
+        >
+          How is Cyp so far..
+        </button>
+      </div>
+
+      <!-- Tab Contents -->
+      <div
+        id="tab1"
+        class="tab-content bg-white/40 backdrop-blur-md p-6 rounded-2xl shadow-lg text-xl"
+      >
+        Hi! My name is Cyprianne Jean A. Murillo, and I am a second-year
+        Computer Science student studying in the University of San Carlos.
+        <br />
+        I love cats, my close friends, food and my family!
+      </div>
+
+      <div
+        id="tab2"
+        class="tab-content bg-white/40 backdrop-blur-md p-6 rounded-2xl shadow-lg text-xl hidden"
+      >
+        My favorite food is seafood pasta and chicken, and I want to be
+        successful :>
+      </div>
+
+      <div
+        id="tab3"
+        class="tab-content bg-white/40 backdrop-blur-md p-6 rounded-2xl shadow-lg text-xl hidden"
+      >
+        I feel really tired, but I think all this hard work will be worth it,
+        I'm gonna try hard. I tell myself everyday is a chance to get better.
+      </div>
+    </div>
+
     <script>
       document
         .getElementById("cypsForm")
@@ -63,6 +115,24 @@
             alert("Submitting form...");
           }
         });
+
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const tabContents = document.querySelectorAll(".tab-content");
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabButtons.forEach((b) => b.classList.remove("bg-white"));
+          tabButtons.forEach((b) => b.classList.remove("active"));
+
+          tabContents.forEach((content) => content.classList.add("hidden"));
+
+          btn.classList.add("active");
+          btn.classList.add("bg-white");
+
+          const tabId = btn.getAttribute("data-tab");
+          document.getElementById(tabId).classList.remove("hidden");
+        });
+      });
     </script>
   </body>
 </html>
